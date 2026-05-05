@@ -18,10 +18,10 @@
 
 ```text
 .
-├─.claude/
-│  └─MEMORY.md
-├─mcp/
-│  └─.mcp.json
+├─.claude-plugin/
+│  ├─marketplace.json      # 插件市场清单
+│  └─plugin.json           # 插件元数据
+├─CLAUDE.md                # 插件加载指引（含 MCP 配置说明）
 ├─scripts/
 │  ├─create_mysql_readonly_user.sql
 │  └─create_readonly_user.sh
@@ -61,17 +61,19 @@
 
 ## 使用说明
 
-### 1. 准备 MCP 环境
+### 安装插件
 
-确保本地已安装并可用以下 MCP Server：
+```bash
+/plugin marketplace add liuxin/diag-skills
+```
 
-- `mcp-server-mysql`
-- `mcp-server-ssh`
-- `mcp-server-puppeteer`
+安装后 `diag` 技能会自动可用。
 
-然后按本地环境填写 mcp/.mcp.json中的占位符配置，再让客户端加载该文件。
+### 配置 MCP 环境
 
-### 2. 使用 `diag` 技能
+插件需要 MySQL 和 SSH 两个 MCP Server。安装后查看 `CLAUDE.md` 获取详细配置指引。
+
+### 使用 `diag` 技能
 
 当出现以下场景时使用：
 

@@ -1,0 +1,12 @@
+{
+  "name": "diag",
+  "description": "Server error diagnosis skill - check server logs first, then locate code and database issues",
+  "version": "1.0.0",
+  "author": {
+    "name": "liuxin"
+  },
+  "homepage": "https://github.com/liuxin/diag-skills",
+  "repository": "https://github.com/liuxin/diag-skills",
+  "license": "MIT",
+  "keywords": ["diag", "debugging", "server", "mysql", "ssh", "diagnosis", "logs"]
+}

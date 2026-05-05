@@ -1,0 +1,19 @@
+{
+  "name": "diag-skills",
+  "owner": {
+    "name": "liuxin"
+  },
+  "metadata": {
+    "description": "Diagnosis skills for Claude Code - server error debugging with log-first approach",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "diag",
+      "source": "./",
+      "description": "Server error diagnosis skill - check server logs first, then locate code and database issues",
+      "category": "debugging",
+      "tags": ["diag", "debugging", "server", "mysql", "ssh", "diagnosis"]
+    }
+  ]
+}
