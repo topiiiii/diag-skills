@@ -1,5 +1,5 @@
 -- MariaDB 创建用户语法
-CREATE USER 'mcp_readonly'@'%' IDENTIFIED BY 'your-password';
+CREATE USER 'mcp_readonly'@'%' IDENTIFIED BY 'Mcp123456';
 
 -- 授予只读权限
 GRANT SELECT ON *.* TO 'mcp_readonly'@'%';
