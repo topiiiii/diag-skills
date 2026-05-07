@@ -3,10 +3,34 @@
   "description": "Server error diagnosis skill - check server logs first, then locate code and database issues",
   "version": "1.0.0",
   "author": {
-    "name": "liuxin"
+    "name": "liuxin",
+    "email": "liuxin@example.com"
   },
   "homepage": "https://github.com/liuxin/diag-skills",
   "repository": "https://github.com/liuxin/diag-skills",
   "license": "MIT",
-  "keywords": ["diag", "debugging", "server", "mysql", "ssh", "diagnosis", "logs"]
+  "keywords": ["diag", "debugging", "server", "mysql", "ssh", "diagnosis", "logs"],
+  "mcpServers": {
+    "mysql": {
+      "command": "mcp-server-mysql",
+      "args": [],
+      "env": {
+        "MYSQL_HOST": "${MYSQL_HOST}",
+        "MYSQL_PORT": "${MYSQL_PORT}",
+        "MYSQL_USER": "${MYSQL_USER}",
+        "MYSQL_PASS": "${MYSQL_PASS}",
+        "MYSQL_DB": "${MYSQL_DB}"
+      }
+    },
+    "ssh": {
+      "command": "mcp-server-ssh",
+      "args": [],
+      "env": {
+        "SSH_HOST": "${SSH_HOST}",
+        "SSH_PORT": "${SSH_PORT}",
+        "SSH_USER": "${SSH_USER}",
+        "SSH_PASS": "${SSH_PASS}"
+      }
+    }
+  }
 }

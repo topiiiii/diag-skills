@@ -14,6 +14,27 @@
 
 这个约束的重点是：**没有日志证据时，不直接猜测代码问题。**
 
+## 安装
+
+### 从 Marketplace 安装
+
+```bash
+/plugin marketplace add liuxin/diag-skills
+```
+
+### 本地安装
+
+```bash
+# 克隆仓库
+git clone https://github.com/liuxin/diag-skills.git
+
+# 进入插件目录
+cd diag-skills
+
+# 安装插件
+/plugin install .
+```
+
 ## 目录结构
 
 ```text
@@ -26,8 +47,20 @@
 │  ├─create_mysql_readonly_user.sql
 │  └─create_readonly_user.sh
 └─skills/
-   └─diag/
-      └─SKILL.md
+   ├─diag/
+   │  ├─SKILL.md           # 诊断技能定义
+   │  └─references/        # 参考文档
+   │     ├─troubleshooting-patterns.md
+   │     ├─log-analysis.md
+   │     └─database-queries.md
+   └─init-diag/
+      ├─SKILL.md           # 初始化配置技能定义
+      ├─references/        # 参考文档
+      │  ├─mcp-patterns.md
+      │  └─log-setup.md
+      └─examples/          # 示例文件
+         ├─mcp.json.example
+         └─Memory.md.example
 ```
 
 ## 主要内容
@@ -41,6 +74,13 @@
 - 根据日志堆栈定位代码。
 - 必要时查询 MySQL。
 - 最后输出诊断报告。
+
+### `skills/init-diag`
+
+初始化配置技能，用于在新项目中配置：
+
+- `.mcp.json` 中的 MySQL 和 SSH 连接信息
+- `.claude/Memory.md` 中的日志文件配置
 
 ### `mcp/.mcp.json`
 
@@ -102,6 +142,6 @@
 
 如果你准备长期维护这个项目，下一步建议补充：
 
-- `.gitignore`
 - 更明确的环境初始化说明
 - `diag` 技能的示例输入与示例诊断报告
+- 替换 `liuxin@example.com` 为真实邮箱

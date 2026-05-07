@@ -2,6 +2,10 @@
 
 Server error diagnosis skill for Claude Code.
 
+**Version**: 1.0.0
+**Author**: liuxin
+**License**: MIT
+
 ## What This Plugin Provides
 
 - **diag skill**: Diagnose server errors by checking logs first, then locating code and database issues.

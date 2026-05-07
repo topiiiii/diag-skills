@@ -1,69 +1,83 @@
 ---
 name: diag
-description: 诊断服务器错误 - 先查服务器日志找到错误，再定位代码和数据库
-triggers:
-  - 当用户报告服务器错误时
-  - 当需要诊断线上问题时
-  - 当用户提到"diag"、"服务器报错"、"线上"时
+description: This skill should be used when the user reports server errors, says "服务器报错了", "帮我diag一下", "线上有问题", or mentions "diag", "server error", "production issue". It diagnoses server errors by checking logs first, then locating code and database issues.
+version: 1.0.0
+allowed-tools:
+  - mcp__ssh__ssh_connect
+  - mcp__ssh__ssh_list_connections
+  - mcp__ssh__ssh_exec
+  - mcp__mysql__mysql_query
+  - Read
+  - Grep
+  - Bash
 ---
 
-# 服务器错误诊断
+# Server Error Diagnosis
 
-先查服务器日志，找到错误后再排查代码和数据库。
+This skill follows a strict log-first approach to diagnose server errors: connect to server, check logs, locate code, query database if needed, and output a diagnosis report.
 
 <CRITICAL>
-必须严格遵守以下步骤顺序，禁止跳过任何步骤。
-禁止在没有日志证据的情况下直接搜索代码。
+Strictly follow the step sequence below. Never skip any step.
+Never search for code without log evidence.
+Never assume error reasons - must be based on logs.
 </CRITICAL>
 
-## 执行步骤
+## Execution Steps
 
-### 第一步：连接服务器（必须）
+### Step 1: Connect to Server (Required)
 
-1. **检查现有连接**：调用 `mcp__ssh__ssh_list_connections`
-2. **如果没有连接**：
-   - 读取当前项目根目录下的 `.mcp.json` 获取 SSH 连接信息
-   - 如果当前项目没有 `.mcp.json`，立即询问用户提供服务器连接信息（host、username、password/key）
-   - 调用 `mcp__ssh__ssh_connect` 建立连接
+1. **Check existing connections**: Call `mcp__ssh__ssh_list_connections`
+2. **If no connection exists**:
+   - Read `.mcp.json` from project root to get SSH connection info
+   - If no `.mcp.json` exists, immediately ask user for server connection info (host, username, password/key)
+   - Call `mcp__ssh__ssh_connect` to establish connection
 
-### 第二步：查询服务器日志（必须）
+### Step 2: Query Server Logs (Required)
 
-读取配置：
+Read configuration:
 
-- 只读取当前项目根目录下的 `.claude/MEMORY.md` 获取日志目录
-- 如果当前项目不存在 `.claude/MEMORY.md`，立即询问用户提供日志目录或相关配置
+- Only read `.claude/Memory.md` from project root to get log directory
+- If `.claude/Memory.md` doesn't exist, immediately ask user for log directory or related configuration
 
-连接服务器，获取日志中的错误：
+Connect to server and get errors from logs:
 
 ```bash
-# 直接查看指定日志文件的错误（最常用）
-grep -A 30 "ERROR" /日志目录/日志文件.log | tail -n 200
+# View errors in specified log file (most common)
+grep -A 30 "ERROR" /log-directory/log-file.log | tail -n 200
 
-# 查看日志最后 200 行（了解最新状态）
-tail -n 200 /日志目录/日志文件.log
+# View last 200 lines of log (understand latest state)
+tail -n 200 /log-directory/log-file.log
 
-# 如果日志路径不确定，先列出目录内容
-ls -la /日志目录/
+# If log path is uncertain, list directory contents first
+ls -la /log-directory/
 ```
 
-有参数时搜索关键词，无参数时搜索最近错误。
+Search for keywords when parameters are provided, search for recent errors when no parameters.
 
-**必须展示日志内容**，确认错误发生的具体时间和上下文。没有展示日志前，禁止进入下一步。
+**Must display log content** to confirm the specific time and context of the error. Never proceed to the next step without displaying logs.
 
-### 第三步：定位代码
+### Step 3: Locate Code
 
-根据堆栈信息在本地代码中定位文件和行号。
+Locate files and line numbers in local code based on stack traces.
 
-### 第四步：查询数据库（如需要）
+### Step 4: Query Database (If Needed)
 
-使用 `mcp__mysql__mysql_query` 查询相关数据。
+Use `mcp__mysql__mysql_query` to query related data.
 
-### 第五步：输出诊断报告
+### Step 5: Output Diagnosis Report
 
-错误概述、原因、代码位置、修复建议。
+Output a structured diagnosis report with the following sections:
 
-## 禁止事项
+1. **Error Summary**: Brief description of the error
+2. **Root Cause**: Based on log evidence, explain why the error occurred
+3. **Code Location**: File path and line number from stack trace
+4. **Fix Recommendations**: Specific steps to resolve the issue
 
-- 禁止在没有日志证据的情况下直接搜索代码
-- 禁止跳过服务器连接检查步骤
-- 禁止假设错误原因，必须以日志为准
+## Additional Resources
+
+### Reference Files
+
+For detailed patterns and techniques, consult:
+- **`references/troubleshooting-patterns.md`** - Common troubleshooting patterns (consult when encountering unfamiliar error types)
+- **`references/log-analysis.md`** - Log analysis techniques (consult when analyzing complex log patterns)
+- **`references/database-queries.md`** - Common database queries for diagnosis (consult when querying database for diagnostic data)

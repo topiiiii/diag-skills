@@ -1,0 +1,22 @@
+# IDE
+.idea/
+
+# Claude Code local settings
+.claude/*.local.md
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Node modules
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.swp
+*~

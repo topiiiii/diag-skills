@@ -1,0 +1,94 @@
+# 项目 Memory
+
+## 服务器配置
+
+### 开发环境服务器
+
+- **服务器路径**: /var/log/
+- **日志文件**: application.log
+
+### 生产环境服务器
+
+- **服务器路径**: /var/log/
+- **日志文件**: application.log
+
+## 配置说明
+
+### 服务器路径
+
+日志文件所在的目录路径。例如：
+- `/var/log/` - 标准 Linux 日志目录
+- `/var/log/myapp/` - 应用专用日志目录
+- `/opt/app/logs/` - 自定义日志目录
+
+### 日志文件
+
+主要的日志文件名。例如：
+- `application.log` - 应用主日志
+- `error.log` - 错误日志
+- `access.log` - 访问日志
+
+### 多个日志文件
+
+如果有多个日志文件，可以列出所有文件：
+
+```markdown
+- **日志文件**:
+  - application.log (主日志)
+  - error.log (错误日志)
+  - access.log (访问日志)
+```
+
+## 使用示例
+
+### 单个日志文件
+
+```markdown
+# 项目 Memory
+
+## 服务器配置
+
+### 开发环境服务器
+
+- **服务器路径**: /var/log/
+- **日志文件**: application.log
+```
+
+### 多个日志文件
+
+```markdown
+# 项目 Memory
+
+## 服务器配置
+
+### 开发环境服务器
+
+- **服务器路径**: /var/log/myapp/
+- **日志文件**:
+  - application.log
+  - error.log
+  - access.log
+```
+
+### 多个环境
+
+```markdown
+# 项目 Memory
+
+## 服务器配置
+
+### 开发环境服务器
+
+- **服务器路径**: /var/log/dev/
+- **日志文件**: application.log
+
+### 测试环境服务器
+
+- **服务器路径**: /var/log/test/
+- **日志文件**: application.log
+
+### 生产环境服务器
+
+- **服务器路径**: /var/log/prod/
+- **日志文件**: application.log
+```
